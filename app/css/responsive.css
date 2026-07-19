@@ -1,0 +1,110 @@
+/* ==========================================================
+   NienaSpa Job Fit Assessment
+   Sprint 1
+   File: responsive.css
+
+   Description:
+   Responsive styles for the application.
+
+   Rules:
+   - Mobile First
+   - Breakpoints only
+   - No duplicated styles
+   - Extend style.css only
+   ========================================================== */
+
+
+/* ==========================================================
+   Tablet (≥ 768px)
+   ========================================================== */
+
+@media screen and (min-width: 768px) {
+
+    .container {
+        width: min(100% - 3rem, var(--container-max-width));
+    }
+
+}
+
+
+/* ==========================================================
+   Desktop (≥ 1024px)
+   ========================================================== */
+
+@media screen and (min-width: 1024px) {
+
+    .container {
+        width: min(100% - 4rem, var(--container-max-width));
+    }
+
+}
+
+
+/* ==========================================================
+   Large Desktop (≥ 1440px)
+   ========================================================== */
+
+@media screen and (min-width: 1440px) {
+
+    html {
+        font-size: 112.5%;
+    }
+
+}
+/* ==========================================================
+   Sprint 3
+   Result Engine Responsive
+   ========================================================== */
+
+/* ==========================================================
+   Tablet (≥ 768px)
+   ========================================================== */
+
+@media screen and (min-width: 768px) {
+
+    #result-engine {
+        margin: 3rem auto;
+    }
+
+    .score-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .score-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+        border-bottom: none;
+    }
+
+}
+
+
+/* ==========================================================
+   Desktop (≥ 1024px)
+   ========================================================== */
+
+@media screen and (min-width: 1024px) {
+
+    .card {
+        padding: 2rem;
+    }
+
+    #result-title {
+        font-size: 2.5rem;
+    }
+
+}
+
+
+/* ==========================================================
+   Large Desktop (≥ 1440px)
+   ========================================================== */
+
+@media screen and (min-width: 1440px) {
+
+    #result-engine {
+        max-width: 1200px;
+    }
+
+}

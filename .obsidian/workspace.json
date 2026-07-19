@@ -178,6 +178,7 @@
   },
   "active": "eba1fcbf90108e1e",
   "lastOpenFiles": [
+    "app/css/components.css",
     "app/js/app.js",
     "app/css/responsive.css",
     "app/css/style.css",
@@ -193,7 +194,6 @@
     "docs",
     "app/images",
     "app/data/questions.json",
-    "app/data/positions.json",
-    "app/data/commitments.json"
+    "app/data/positions.json"
   ]
 }

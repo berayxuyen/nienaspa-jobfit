@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đánh Giá Tính Cách Nhân Sự - NienaSpa</title>
+    <style>
+        :root { --primary: #c5a880; --primary-dark: #b0926a; --text: #2c3e50; --bg: #f9f6f0; --white: #ffffff; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg); color: var(--text); padding: 20px; display: flex; justify-content: center; }
+        .container { max-width: 600px; width: 100%; background: var(--white); padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        h1 { text-align: center; font-size: 24px; margin-bottom: 5px; }
+        .subtitle { text-align: center; color: #7f8c8d; font-size: 14px; margin-bottom: 30px; }
+        .info-group { margin-bottom: 20px; }
+        label { display: block; font-weight: 600; margin-bottom: 8px; }
+        input[type="text"], select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; font-size: 16px; }
+        .question-card { border-top: 1px solid #eee; padding: 20px 0; }
+        .question-text { font-weight: 600; margin-bottom: 15px; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option-label { display: flex; align-items: center; padding: 12px; border: 1px solid #e0e0e0; border-radius: 6px; cursor: pointer; }
+        .option-label:hover { background-color: #fcfaf7; border-color: var(--primary); }
+        input[type="radio"] { margin-right: 12px; transform: scale(1.2); }
+        button { width: 100%; background-color: var(--primary); color: white; border: none; padding: 15px; font-size: 18px; font-weight: 600; border-radius: 6px; cursor: pointer; margin-top: 20px; }
+        button:hover { background-color: var(--primary-dark); }
+        #result { display: none; margin-top: 30px; padding: 25px; background: #fdfbf7; border-left: 5px solid var(--primary); border-radius: 6px; }
+        .result-title { font-size: 22px; font-weight: bold; color: var(--primary-dark); margin-bottom: 15px; }
+        .job-rec { margin-top: 15px; font-weight: bold; color: #27ae60; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Hệ Thống Sàng Lọc Tính Cách Ứng Viên</h1>
+    <p class="subtitle">NienaSpa-JobFit Vận Hành Nội Bộ</p>
+
+    <form id="quizForm">
+        <div class="info-group">
+            <label for="candidateName">Họ và tên ứng viên:</label>
+            <input type="text" id="candidateName" required placeholder="Ví dụ: Nguyễn Văn A">
+        </div>
+        <div class="info-group">
+            <label for="targetJob">Vị trí ứng tuyển:</label>
+            <select id="targetJob" required>
+                <option value="">-- Chọn vị trí --</option>
+                <option value="Lễ tân / Tư vấn viên / Sales">Lễ tân / Tư vấn viên / Sales</option>
+                <option value="Kỹ thuật viên Spa / Phục vụ bàn">Kỹ thuật viên Spa / Phục vụ bàn</option>
+                <option value="Quản lý cửa hàng">Quản lý cửa hàng (Store Manager)</option>
+                <option value="Thu ngân / Kế toán kho">Thu ngân / Kế toán kho</option>
+            </select>
+        </div>
+
+        <!-- Vùng chứa câu hỏi -->
+        <div id="questionsContainer"></div>
+
+        <button type="button" onclick="calculateResult()">Xem Kết Quả Đánh Giá</button>
+    </form>
+
+    <div id="result">
+        <div class="result-title" id="resultName"></div>
+        <p><strong>Nhóm tính cách chủ đạo:</strong> <span id="personalityType" style="font-size: 18px; color: #c0392b;"></span></p>
+        <p id="personalityDesc"></p>
+        <div class="job-rec" id="jobMatch"></div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            id: 1,
+            text: "Khi một khách hàng không hài lòng và lớn tiếng tại cửa hàng, bạn sẽ xu hướng làm gì đầu tiên?",
+            options: [
+                { text: "Chủ động giải quyết ngay lập tức để bảo vệ uy tín cửa hàng.", type: "D" },
+                { text: "Dùng lời lẽ khéo léo, xoa dịu đám đông và làm giảm căng thẳng.", type: "I" },
+                { text: "Lắng nghe chăm chú, thể hiện sự đồng cảm sâu sắc với khách.", type: "S" },
+                { text: "Kiểm tra lại quy trình xem lỗi thuộc về ai trước khi phản hồi.", type: "C" }
+            ]
+        },
+        {
+            id: 2,
+            text: "Trong một ngày làm việc cao điểm (quá tải khách), bạn làm việc như thế nào?",
+            options: [
+                { text: "Tập trung ra lệnh, điều phối nhanh công việc cho người khác.", type: "D" },
+                { text: "Giữ năng lượng tích cực, khích lệ tinh thần đồng đội.", type: "I" },
+                { text: "Kiên nhẫn làm việc của mình, không than vãn.", type: "S" },
+                { text: "Bám sát quy chuẩn, đảm bảo không sai sót dù vội.", type: "C" }
+            ]
+        },
+        {
+            id: 3,
+            text: "Mọi người xung quanh thường nhận xét bạn là người như thế nào?",
+            options: [
+                { text: "Quyết đoán, mạnh mẽ và hướng đến mục tiêu.", type: "D" },
+                { text: "Hài hước, cởi mở và thích giao lưu.", type: "I" },
+                { text: "Đáng tin cậy, hòa đồng và biết lắng nghe.", type: "S" },
+                { text: "Cẩn thận, chi tiết và có tổ chức.", type: "C" }
+            ]
+        },
+        {
+            id: 4,
+            text: "Nếu cửa hàng áp dụng một công nghệ quản lý hoặc quy trình phục vụ mới, bạn sẽ:",
+            options: [
+                { text: "Muốn làm chủ nó nhanh nhất để cải thiện hiệu suất.", type: "D" },
+                { text: "Hào hứng chia sẻ và hướng dẫn cho các đồng nghiệp khác.", type: "I" },
+                { text: "Cần một chút thời gian thích nghi nhưng sẽ tuân thủ tốt.", type: "S" },
+                { text: "Nghiên cứu kỹ tài liệu hướng dẫn từng bước một.", type: "C" }
+            ]
+        }
+    ];
+
+    // Chạy render ngay lập tức mà không cần đợi sự kiện load của window
+    const container = document.getElementById('questionsContainer');
+    if (container) {
+        let htmlContent = "";
+        questions.forEach((q, index) => {
+            htmlContent += `<div class="question-card"><div class="question-text">Câu ${index + 1}: ${q.text}</div><div class="options">`;
+            q.options.forEach(opt => {
+                htmlContent += `<label class="option-label"><input type="radio" name="q${q.id}" value="${opt.type}" required>${opt.text}</label>`;
+            });
+            htmlContent += `</div></div>`;
+        });
+        container.innerHTML = htmlContent;
+    }
+
+    function calculateResult() {
+        const name = document.getElementById('candidateName').value;
+        const job = document.getElementById('targetJob').value;
+
+        if (!name || !job) { return alert("Vui lòng điền đầy đủ thông tin Họ tên và Vị trí ứng tuyển."); }
+
+        let scores = { D: 0, I: 0, S: 0, C: 0 };
+        let answeredCount = 0;
+
+        questions.forEach(q => {
+            const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+            if (selected) { scores[selected.value]++; answeredCount++; }
+        });
+
+        if (answeredCount < questions.length) { return alert("Vui lòng trả lời đầy đủ tất cả các câu hỏi."); }
+
+        let maxScore = -1, primaryType = '';
+        for (let type in scores) {
+            if (scores[type] > maxScore) { maxScore = scores[type]; primaryType = type; }
+        }
+
+        let typeName = "", desc = "", suitableJobs = [];
+        switch(primaryType) {
+            case 'D': typeName = "Nhóm D (Thống lĩnh)"; desc = "Ứng viên quyết đoán, tập trung kết quả, chịu áp lực doanh số tốt."; suitableJobs = ["Quản lý cửa hàng"]; break;
+            case 'I': typeName = "Nhóm I (Ảnh hưởng)"; desc = "Ứng viên hoạt ngôn, tràn đầy năng lượng, kết nối và tạo thiện cảm với khách hàng rất tốt."; suitableJobs = ["Lễ tân / Tư vấn viên / Sales"]; break;
+            case 'S': typeName = "Nhóm S (Kiên định)"; desc = "Ứng viên chu đáo, kiên nhẫn, mang lại cảm giác an tâm và thư giãn tuyệt đối cho khách."; suitableJobs = ["Kỹ thuật viên Spa / Phục vụ bàn"]; break;
+            case 'C': typeName = "Nhóm C (Tuân thủ)"; desc = "Ứng viên tỉ mỉ, làm việc theo quy trình, kiểm soát lỗi vận hành và thất thoát rất tốt."; suitableJobs = ["Thu ngân / Kế toán kho"]; break;
+        }
+
+        document.getElementById('resultName').innerText = `Kết Quả Đánh Giá: Ứng viên ${name}`;
+        document.getElementById('personalityType').innerText = typeName;
+        document.getElementById('personalityDesc').innerText = desc;
+
+        let matchText = suitableJobs.includes(job) 
+            ? `🎯 KHUYẾN NGHỊ: Tính cách ứng viên RẤT PHÙ HỢP với vị trí [${job}].`
+            : `⚠️ LƯU Ý: Vị trí [${job}] có đặc thù khác. Ứng viên này sẽ làm tốt nhất ở vai trò: ${suitableJobs.join(', ')}.`;
+        
+        document.getElementById('jobMatch').innerText = matchText;
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.display = 'block';
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>
